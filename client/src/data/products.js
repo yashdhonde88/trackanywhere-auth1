@@ -1,0 +1,342 @@
+export const VEHICLE_SECTIONS = [
+  { id: "All", label: "All Products", icon: "📡", description: "All TrackAnywhere GPS hardware, dashcams, and complete packages." },
+  { id: "Cars", label: "Cars", icon: "🚗", description: "4G & 2G trackers and dashcams for personal cars, SUVs, and corporate vehicles." },
+  { id: "Bikes", label: "Bikes", icon: "🏍️", description: "Compact 9–90 V DC & 2G trackers for bikes and scooters." },
+  { id: "Trucks", label: "Trucks", icon: "🚚", description: "Heavy-duty fleet trackers, dashcams, and pickup packages with route playback and cut-off relay." },
+  { id: "Logistics", label: "Logistics", icon: "🏢", description: "Commercial fleet terminals, dashcams, and complete 1-year delivery bundles." },
+  { id: "School Bus", label: "School Bus", icon: "🚌", description: "Geofencing, overspeed, safety dashcams, and driving monitoring for student transport." },
+  { id: "Taxi/Rental", label: "Taxi/Rental", icon: "🚕", description: "Anti-theft alerts, dual-camera dashcams, remote engine cut, and trip history." },
+  { id: "JCB / Heavy", label: "JCB / Heavy", icon: "🚜", description: "Equipment and machinery tracking for JCBs, cranes, tractors, and construction sites." }
+];
+
+export const PRODUCT_TYPES = [
+  "All",
+  "4G LTE Vehicle Trackers",
+  "2G Everyday Trackers",
+  "Heavy & Equipment Trackers",
+  "Video Telematics & Dashcams",
+  "Complete GPS Packages"
+];
+
+export const PRODUCTS = [
+  {
+    id: "ta-133",
+    model: "TA-133",
+    name: "TA-133 4G LTE GPS Tracker",
+    category: "4G LTE Vehicle Trackers",
+    tagline: "Reliable Vehicle Tracking for Personal & Commercial Fleets",
+    image: "/products/ta-133.jpg",
+    sections: ["Cars", "Bikes", "Trucks", "Logistics", "School Bus", "Taxi/Rental", "JCB / Heavy"],
+    suitableFor: [
+      "Cars & SUVs",
+      "Bikes & Scooters",
+      "Trucks & Logistics",
+      "Tractors & Farm Vehicles",
+      "Cranes & Heavy Equipment",
+      "JCB / Construction"
+    ],
+    features: [
+      "Live GPS Tracking",
+      "Ignition On/Off Alert",
+      "Overspeed Alert",
+      "Route History & Playback",
+      "Remote Engine Cut (Optional)",
+      "Anti-Theft & Power Cut Alert"
+    ],
+    parameters: [
+      { label: "Device Name", value: "4G LTE GPS Tracker" },
+      { label: "Model", value: "TA-133" },
+      { label: "Features", value: "Live tracking, ignition alert, route playback & optional engine cut" },
+      { label: "Device Dimension", value: "72 × 30 × 14 mm" },
+      { label: "Device Weight", value: "≈ 30 g" },
+      { label: "Network / Quad Band", value: "4G LTE (Cat1) / GSM (Fallback)" },
+      { label: "GNSS", value: "GPS / BDS" },
+      { label: "GPS Accuracy", value: "< 5 meters CEP" },
+      { label: "Voltage Input", value: "9 – 90 V DC" },
+      { label: "Operating Temperature", value: "-20°C to +70°C" },
+      { label: "Protocol", value: "GT06" },
+      { label: "Suitable For", value: "Cars & SUVs, Bikes & Scooters, Trucks & Logistics, Tractors, Cranes & JCB" }
+    ],
+    functions: [
+      { name: "Live GPS Tracking", description: "Continuous real-time position tracking for personal vehicles and commercial fleets." },
+      { name: "4G LTE (Cat1) + GSM Fallback", description: "Fast 4G LTE positioning service with automatic GSM fallback coverage." },
+      { name: "Ignition On/Off Alert", description: "Monitors ignition status and alerts when the vehicle engine is turned on or off." },
+      { name: "Overspeed Alert", description: "Sends an immediate warning when vehicle speed crosses your configured limit." },
+      { name: "Route History & Playback", description: "Check past travel routes, stops, and trip timelines to optimize operations." },
+      { name: "Remote Engine Cut (Optional)", description: "Remotely immobilize vehicle engine via platform or app (optional relay & compatibility required)." },
+      { name: "Anti-Theft & Power Cut Alert", description: "Detects external power disconnection and triggers instant anti-theft notifications." },
+      { name: "Wide Voltage (9 – 90 V DC)", description: "Supports bikes, cars, trucks, tractors, cranes, and heavy construction equipment." }
+    ]
+  },
+  {
+    id: "ta-57-gt06",
+    model: "TA-57 GT06",
+    name: "TA-57 GT06 4G GPS Tracker",
+    category: "4G LTE Vehicle Trackers",
+    tagline: "Advanced vehicle GPS terminal",
+    image: "/products/ta-57-gt06.jpg",
+    sections: ["Cars", "Trucks", "Logistics", "School Bus", "Taxi/Rental"],
+    suitableFor: [
+      "Cars & Corporate Fleets",
+      "Trucks & Commercial Logistics",
+      "School & College Buses",
+      "Taxi & Rental Fleets"
+    ],
+    features: [
+      "GPS + BDS + LBS",
+      "Harsh braking",
+      "Harsh acceleration",
+      "Harsh cornering",
+      "Geofence alerts",
+      "Vehicle battery detection"
+    ],
+    parameters: [
+      { label: "Device Name", value: "4G GPS Tracker (Advanced Vehicle Terminal)" },
+      { label: "Model", value: "TA-57 GT06" },
+      { label: "Features", value: "Driving behaviour alerts, geofencing & battery detection" },
+      { label: "Device Dimension", value: "80 × 31 × 13 mm" },
+      { label: "Device Weight", value: "28 g" },
+      { label: "Network", value: "4G" },
+      { label: "Positioning / GNSS", value: "GPS + BDS + LBS" },
+      { label: "Voltage Input", value: "9–90 V DC" },
+      { label: "Protection Rating", value: "IPX4" },
+      { label: "Interface", value: "TTL interface optional" },
+      { label: "Engine Cut-off", value: "Relay required for cut-off" },
+      { label: "Protocol", value: "GT06" }
+    ],
+    functions: [
+      { name: "GPS + BDS + LBS Positioning", description: "Multi-mode positioning combining GPS, BeiDou satellites, and LBS cell tower fallback." },
+      { name: "Harsh Braking Alert", description: "Detects sudden braking events to monitor driver safety and reduce maintenance costs." },
+      { name: "Harsh Acceleration Alert", description: "Tracks rapid acceleration events to curb aggressive driving and fuel waste." },
+      { name: "Harsh Cornering Alert", description: "Flags sharp high-speed turns to protect cargo, passengers, and fleet vehicles." },
+      { name: "Geofence Alerts", description: "Set virtual geofence boundaries and receive instant entry or exit alerts via platform or app." },
+      { name: "Vehicle Battery Detection", description: "Continuously monitors vehicle battery status to warn against low voltage or tampering." },
+      { name: "Remote Cut-off (Relay Required)", description: "Supports remote fuel/power immobilization when wired with a compatible relay." },
+      { name: "TTL Interface (Optional)", description: "Optional TTL serial interface for connecting supported external vehicle accessories." }
+    ]
+  },
+  {
+    id: "ta-57",
+    model: "TA-57",
+    name: "TA-57 4G GPS Tracker",
+    category: "4G LTE Vehicle Trackers",
+    tagline: "Compact vehicle GPS tracker",
+    image: "/products/ta-57.jpg",
+    sections: ["Cars", "Bikes", "Trucks", "Logistics", "School Bus", "Taxi/Rental"],
+    suitableFor: [
+      "Cars & SUVs",
+      "Bikes & Scooters",
+      "Trucks & Logistics",
+      "School Buses & Staff Vans"
+    ],
+    features: [
+      "GPS + BeiDou",
+      "Route playback",
+      "Mileage statistics",
+      "Overspeed warning",
+      "Geofencing",
+      "Remote restart"
+    ],
+    parameters: [
+      { label: "Device Name", value: "Compact Vehicle 4G GPS Tracker" },
+      { label: "Model", value: "TA-57" },
+      { label: "Features", value: "Route playback, mileage statistics, geofencing & remote restart" },
+      { label: "Device Dimension", value: "72 × 30 × 14 mm" },
+      { label: "Device Weight", value: "30 g" },
+      { label: "Network", value: "4G" },
+      { label: "GNSS", value: "GPS + BeiDou" },
+      { label: "Voltage Input", value: "9–90 V DC" },
+      { label: "Power & Cut-off", value: "Power failure alert and relay cut-off optional" }
+    ],
+    functions: [
+      { name: "GPS + BeiDou Tracking", description: "Dual-satellite positioning for accurate real-time location across urban and highway routes." },
+      { name: "Route Playback", description: "Replay historical trip traces on the map to verify routes and stop durations." },
+      { name: "Mileage Statistics", description: "Track daily and trip-wise distance travelled to measure vehicle utilization." },
+      { name: "Overspeed Warning", description: "Alerts fleet owners when a vehicle exceeds preset speed limits." },
+      { name: "Geofencing", description: "Receive entry and exit notifications whenever vehicles cross configured virtual zones." },
+      { name: "Remote Restart", description: "Reboot the tracker remotely from the platform to keep device telemetry responsive." },
+      { name: "Power Failure Alert (Optional)", description: "Optional alert if primary vehicle power is disconnected." },
+      { name: "Relay Cut-off (Optional)", description: "Supports optional relay installation for remote engine immobilization." }
+    ]
+  },
+  {
+    id: "ta-5",
+    model: "TA-5",
+    name: "TA-5 4G GPS Tracker",
+    category: "4G LTE Vehicle Trackers",
+    tagline: "Vehicle GPS tracker",
+    image: "/products/ta-5.jpg",
+    sections: ["Cars", "Bikes", "Trucks", "Logistics", "School Bus", "Taxi/Rental"],
+    suitableFor: [
+      "Cars & SUVs",
+      "Bikes & Scooters",
+      "Trucks & Commercial Logistics",
+      "School Buses & Rental Fleets"
+    ],
+    features: [
+      "Live tracking",
+      "Ignition alerts",
+      "Movement alerts",
+      "Overspeed alerts",
+      "Voltage detection",
+      "Mileage statistics"
+    ],
+    parameters: [
+      { label: "Device Name", value: "4G GPS Tracker" },
+      { label: "Model", value: "TA-5" },
+      { label: "Features", value: "Live tracking, ignition, movement & overspeed alerts, mileage statistics" },
+      { label: "Device Dimension", value: "79 × 34 × 18 mm" },
+      { label: "Network", value: "4G" },
+      { label: "Voltage Input", value: "9–90 V DC" },
+      { label: "Relay & Power Cut", value: "Relay optional; power-cut alert requires backup battery" }
+    ],
+    functions: [
+      { name: "Live Tracking", description: "Real-time vehicle location tracking across personal and commercial fleets." },
+      { name: "Ignition Alerts", description: "Instant notifications when the vehicle engine ignition turns ON or OFF." },
+      { name: "Movement Alerts", description: "Receive alerts if a parked vehicle begins moving without authorization." },
+      { name: "Overspeed Alerts", description: "Sends automatic overspeed notifications when configured limits are crossed." },
+      { name: "Voltage Detection", description: "Monitors vehicle electrical voltage levels across 9–90 V DC systems." },
+      { name: "Mileage Statistics", description: "Summarizes trip and daily distance travelled for fleet reporting." },
+      { name: "Optional Relay & Power-Cut Alert", description: "Supports optional engine cut-off relay; power-cut alert requires backup battery." }
+    ]
+  },
+  {
+    id: "ta-02",
+    model: "TA-02",
+    name: "TA-02 2G GPS Tracker",
+    category: "2G Everyday Trackers",
+    tagline: "Everyday vehicle tracking",
+    image: "/products/ta-02.jpg",
+    sections: ["Cars", "Bikes", "Taxi/Rental"],
+    suitableFor: ["Cars", "Bikes", "Scooters", "Taxi & Rental Vehicles"],
+    features: [
+      "Live location",
+      "Trip history",
+      "Distance tracking",
+      "Speed monitoring",
+      "Geofencing alerts",
+      "Vehicle profile"
+    ],
+    parameters: [
+      { label: "Device Name", value: "2G GPS Tracker" },
+      { label: "Model", value: "TA-02" },
+      { label: "Features", value: "Everyday vehicle tracking, trip history & distance monitoring" },
+      { label: "Connectivity", value: "2G connectivity" },
+      { label: "Supported Vehicles", value: "Cars • Bikes • Scooters" },
+      { label: "Profile Support", value: "Vehicle profile management" }
+    ],
+    functions: [
+      { name: "Live Location", description: "Monitor everyday cars, bikes, and scooters in real time via mobile app and web dashboard." },
+      { name: "Trip History", description: "Check past trips and daily movement logs for personal or rental vehicles." },
+      { name: "Distance Tracking", description: "View distance travelled across trips, days, and billing periods." },
+      { name: "Speed Monitoring", description: "Keep track of vehicle speed to promote safe riding and driving." },
+      { name: "Geofencing Alerts", description: "Get notified when a car, bike, or scooter enters or leaves designated zones." },
+      { name: "Vehicle Profile", description: "Maintain vehicle registration details and tracking logs inside a unified profile." }
+    ]
+  },
+  {
+    id: "ta-machine-gps",
+    model: "TA-Machine GPS",
+    name: "TA-Machine GPS",
+    category: "Heavy & Equipment Trackers",
+    tagline: "Equipment tracking",
+    image: "/products/ta-machine-gps.jpg",
+    sections: ["JCB / Heavy", "Trucks", "Logistics"],
+    suitableFor: [
+      "Agricultural tractors",
+      "Construction equipment",
+      "Commercial vehicles"
+    ],
+    features: [
+      "Agricultural tractors",
+      "Construction equipment",
+      "Commercial vehicles"
+    ],
+    parameters: [
+      { label: "Device Name", value: "Equipment Tracking GPS" },
+      { label: "Model", value: "TA-Machine GPS" },
+      { label: "Solution Type", value: "Equipment tracking solution" },
+      { label: "Applications", value: "Agricultural tractors, Construction equipment, Commercial vehicles" },
+      { label: "Specifications Note", value: "Exact model, supported features and compatibility to be confirmed." }
+    ],
+    functions: [
+      { name: "Agricultural Tractor Tracking", description: "Track tractors across farmland and rural routes from a single dashboard." },
+      { name: "Construction Equipment Tracking", description: "Monitor JCBs, excavators, and site machinery across project locations." },
+      { name: "Commercial Vehicle Tracking", description: "Keep visibility over heavy commercial trucks and utility fleet vehicles." },
+      { name: "Compatibility Confirmation", description: "Exact hardware specifications, supported sensors, and relay compatibility confirmed per machine." }
+    ]
+  },
+  {
+    id: "gps-dashcam-camera",
+    model: "GPS Dashcam",
+    name: "GPS Dashcam Camera",
+    category: "Video Telematics & Dashcams",
+    priceLabel: "₹12,000 + GST",
+    tagline: "Road & driver-side video recording combined with live GPS location tracking",
+    image: "/products/gps-dashcam.jpg",
+    sections: ["Cars", "Trucks", "Logistics", "School Bus", "Taxi/Rental"],
+    suitableFor: [
+      "Cars & Executive Vehicles",
+      "Taxi & Cab Fleets",
+      "School & Staff Buses",
+      "Trucks & Logistics Vehicles"
+    ],
+    features: [
+      "Dual road & driver-side camera recording",
+      "Live GPS vehicle location tracking",
+      "Post-incident video footage review",
+      "₹12,000 + GST (Total ₹14,160 incl. GST ₹2,160)"
+    ],
+    parameters: [
+      { label: "Device Name", value: "GPS Dashcam Camera" },
+      { label: "Category", value: "Video Telematics & Dashcams" },
+      { label: "Camera Coverage", value: "Road-facing and driver-side camera" },
+      { label: "Video Review", value: "Post-incident recorded footage playback" },
+      { label: "Price", value: "₹12,000 + GST (GST ₹2,160 • Total ₹14,160)" },
+      { label: "Suitable For", value: "Cars, Taxis, School Buses, Trucks & Logistics Fleets" }
+    ],
+    functions: [
+      { name: "Live GPS Location", description: "Know exactly where the vehicle is in real time alongside video telematics." },
+      { name: "Road & Driver-Side Recording", description: "Records both the road ahead and the driver cabin simultaneously." },
+      { name: "Incident Footage Playback", description: "Review recorded video footage after any road incident or dispute." },
+      { name: "Fleet Accountability", description: "Improves driver discipline and passenger safety for school buses, taxis, and logistics." }
+    ]
+  },
+  {
+    id: "ta-pickup-complete1y",
+    model: "TA-PICKUP-COMPLETE1Y",
+    name: "TA-PICKUP-COMPLETE1Y",
+    category: "Complete GPS Packages",
+    tagline: "Complete 1-Year Pickup & Delivery GPS Tracking Bundle (Hardware + SIM + Software)",
+    image: "/products/ta-pickup-complete1y.jpg",
+    sections: ["Trucks", "Logistics", "Taxi/Rental"],
+    suitableFor: [
+      "Pickup & Light Commercial Vehicles",
+      "Delivery & Distribution Fleets",
+      "Logistics & Transport Operators",
+      "Commercial Rental Vehicles"
+    ],
+    features: [
+      "Compact Wired GPS Device + Standard Wiring Harness",
+      "Activated SIM Card with 1-Year Recharge Included",
+      "One Year TrackAnywhere Software Access",
+      "Live Location, Route Playback & Revocable Share Link"
+    ],
+    parameters: [
+      { label: "Package Name", value: "Complete 1-Year Pickup GPS Package" },
+      { label: "Model / SKU", value: "TA-PICKUP-COMPLETE1Y" },
+      { label: "Hardware Included", value: "Compact Wired GPS Device + Standard Wiring Harness" },
+      { label: "SIM & Connectivity", value: "Activated SIM Card with 1-Year Recharge Included (vetted network)" },
+      { label: "Software Included", value: "One Year TrackAnywhere Software Access" },
+      { label: "Installation", value: "Separate (to be completed by a qualified local installer)" },
+      { label: "Package Terms", value: "Vehicle type selected at checkout; hardware and software package remains fixed" }
+    ],
+    functions: [
+      { name: "Live Location", description: "See where your pickup or delivery vehicle is in real time—not just where the driver says." },
+      { name: "Trip History (Route Playback)", description: "Replay complete pickup and delivery routes to verify stops and prevent misuse." },
+      { name: "Revocable Share Link", description: "Share live tracking links with customers or partners and revoke access anytime." },
+      { name: "Geofence Alerts (Movement, Ignition)", description: "Receive instant alerts for unauthorized movement, ignition status, and zone entry/exit." },
+      { name: "Ready-to-Run 1-Year Bundle", description: "Includes wired GPS tracker, wiring harness, pre-configured 1-year SIM, and 1-year software." }
+    ]
+  }
+];

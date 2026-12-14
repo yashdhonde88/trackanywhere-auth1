@@ -39,5 +39,7 @@ export const api = {
   createVehicle: (payload) => request("/api/vehicles", { method: "POST", body: JSON.stringify(payload) }),
   updateVehicle: (id, payload) => request(`/api/vehicles/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
   deleteVehicle: (id) => request(`/api/vehicles/${id}`, { method: "DELETE" }),
-  submitDemo: (payload) => request("/api/demos", { method: "POST", body: JSON.stringify(payload) })
+  submitDemo: (payload) => request("/api/demos", { method: "POST", body: JSON.stringify(payload) }),
+  getProducts: () => request("/api/catalog/products"),
+  getProductById: (id) => request(`/api/catalog/products/${id}`)
 };

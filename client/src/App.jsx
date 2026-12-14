@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { FOOTER_HTML, HOME_SECTIONS_HTML, NAV_HTML, PRICING_SECTION_HTML } from "./webpageMarkup";
+import ProductsPage from "./pages/ProductsPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 
 function HomePage() {
   return <div dangerouslySetInnerHTML={{ __html: HOME_SECTIONS_HTML }} />;
@@ -23,10 +25,9 @@ function PricingPage() {
 }
 
 export default function App() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
 
-  // Scroll to top or hash target on route change
   useEffect(() => {
     if (hash) {
       const target = document.querySelector(hash);
@@ -36,9 +37,8 @@ export default function App() {
       }
     }
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname, search, hash]);
 
-  // Preserve theme toggle, mobile menu, particle canvas, and intercept internal route/hash links
   useEffect(() => {
     document.body.className = "antialiased selection:bg-brand-500 selection:text-white";
 
@@ -212,6 +212,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <div dangerouslySetInnerHTML={{ __html: FOOTER_HTML }} />
