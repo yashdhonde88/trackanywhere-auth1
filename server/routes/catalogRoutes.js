@@ -2,11 +2,21 @@ import express from "express";
 
 const router = express.Router();
 
-const PLANS = [
-  { id: "Start", annualPrice: 2500, monthlyApprox: 208, range: "1–10 Vehicles" },
-  { id: "Business", annualPrice: 5000, monthlyApprox: 417, range: "11–50 Vehicles", popular: true },
-  { id: "Fleet", annualPrice: 10000, monthlyApprox: 833, range: "51+ Vehicles" },
-  { id: "Enterprise", annualPrice: 0, monthlyApprox: 0, range: "Custom Quote" }
+const PRICING_SLABS = [
+  { id: "1-50", quantity: "1–50", minQty: 1, maxQty: 50, hardwareUnit: 2000, softwareUnitYr: 300, benefits: "Standard software" },
+  { id: "51-100", quantity: "51–100", minQty: 51, maxQty: 100, hardwareUnit: 1450, softwareUnitYr: 250, benefits: "Reduced renewal rate" },
+  { id: "101-150", quantity: "101–150", minQty: 101, maxQty: 150, hardwareUnit: 1400, softwareUnitYr: 200, benefits: "Software branding available" },
+  { id: "151-200", quantity: "151–200", minQty: 151, maxQty: 200, hardwareUnit: 1350, softwareUnitYr: 150, benefits: "Free branding + agreed features*" },
+  { id: "201-250", quantity: "201–250", minQty: 201, maxQty: 250, hardwareUnit: 1300, softwareUnitYr: 100, benefits: "Free branding + agreed features*" },
+  { id: "251+", quantity: "Above 250", minQty: 251, maxQty: null, hardwareUnit: null, softwareUnitYr: null, benefits: "Tailored partner package*" }
+];
+
+const ADDITIONAL_CHARGES = [
+  { item: "SIM / recharge", detail: "₹650 + GST/device for normal GPS data; dashcam/high-data at actuals." },
+  { item: "Delivery", detail: "Indicative ₹140; final amount depends on quantity." },
+  { item: "Software (51 devices)", detail: "₹12,750/year + applicable GST. SAC 998319 (indicative)." },
+  { item: "Setup / installation", detail: "Not included; wiring, sensors, relays and accessories extra." },
+  { item: "Printers / billing machines", detail: "Quoted separately by paper width, quality and model." }
 ];
 
 const PRODUCTS = [
@@ -333,7 +343,7 @@ const PRODUCTS = [
 ];
 
 router.get("/", (_req, res) => {
-  res.json({ plans: PLANS, products: PRODUCTS });
+  res.json({ pricingSlabs: PRICING_SLABS, additionalCharges: ADDITIONAL_CHARGES, gstRate: 0.18, hsn: "85269190", sac: "998319", products: PRODUCTS });
 });
 
 router.get("/products", (req, res) => {

@@ -1,27 +1,12 @@
 import { useEffect } from "react";
-import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { FOOTER_HTML, HOME_SECTIONS_HTML, NAV_HTML, PRICING_SECTION_HTML } from "./webpageMarkup";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { FOOTER_HTML, HOME_SECTIONS_HTML, NAV_HTML } from "./webpageMarkup";
 import ProductsPage from "./pages/ProductsPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import PricingPage from "./pages/PricingPage";
 
 function HomePage() {
   return <div dangerouslySetInnerHTML={{ __html: HOME_SECTIONS_HTML }} />;
-}
-
-function PricingPage() {
-  return (
-    <div className="pt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline"
-        >
-          ← Back to Home
-        </Link>
-      </div>
-      <div dangerouslySetInnerHTML={{ __html: PRICING_SECTION_HTML }} />
-    </div>
-  );
 }
 
 export default function App() {
