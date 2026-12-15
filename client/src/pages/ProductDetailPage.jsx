@@ -26,6 +26,9 @@ export default function ProductDetailPage() {
       .catch(() => {});
   }, [id]);
 
+  const hasGuide = Boolean(
+    product && (product.installation || product.indicators || product.smsCommands || product.troubleshooting)
+  );
   if (!product) {
     return (
       <section className="ta-products-wrap">
@@ -140,6 +143,15 @@ export default function ProductDetailPage() {
           >
             FUNCTIONS
           </button>
+          {hasGuide && (
+            <button
+              type="button"
+              className={`ta-detail-tab-btn ${activeTab === "guide" ? "active" : ""}`}
+              onClick={() => setActiveTab("guide")}
+            >
+              INSTALLATION &amp; SMS GUIDE
+            </button>
+          )}
         </div>
 
         {/* PARAMETERS Table */}
@@ -172,6 +184,100 @@ export default function ProductDetailPage() {
                     <tr key={fn.name}>
                       <th scope="row">{fn.name}</th>
                       <td>{fn.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Installation & Wiring Guide */}
+        {(activeTab === "all" || activeTab === "guide") && product.installation && (
+          <div className="ta-card ta-spec-card">
+            <h2 className="ta-spec-heading">INSTALLATION &amp; WIRING GUIDE</h2>
+            <div className="ta-table-scroll">
+              <table className="ta-spec-table">
+                <tbody>
+                  {product.installation.map((step) => (
+                    <tr key={step.label}>
+                      <th scope="row">{step.label}</th>
+                      <td>{step.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Indicator Light Description */}
+        {(activeTab === "all" || activeTab === "guide") && product.indicators && (
+          <div className="ta-card ta-spec-card">
+            <h2 className="ta-spec-heading">INDICATOR LIGHT DESCRIPTION</h2>
+            <div className="ta-table-scroll">
+              <table className="ta-spec-table ta-slab-table">
+                <thead>
+                  <tr>
+                    <th>Indicator Color</th>
+                    <th>Meaning</th>
+                    <th>Normal Condition</th>
+                    <th>Work Abnormality</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.indicators.map((ind) => (
+                    <tr key={ind.color}>
+                      <th>{ind.color}</th>
+                      <td>{ind.meaning}</td>
+                      <td>{ind.normal}</td>
+                      <td>{ind.abnormal}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* SMS Commands */}
+        {(activeTab === "all" || activeTab === "guide") && product.smsCommands && (
+          <div className="ta-card ta-spec-card">
+            <h2 className="ta-spec-heading">SMS COMMANDS</h2>
+            <div className="ta-table-scroll">
+              <table className="ta-spec-table">
+                <tbody>
+                  {product.smsCommands.map((cmd) => (
+                    <tr key={cmd.action}>
+                      <th scope="row">{cmd.action}</th>
+                      <td><code>{cmd.command}</code></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Troubleshooting */}
+        {(activeTab === "all" || activeTab === "guide") && product.troubleshooting && (
+          <div className="ta-card ta-spec-card">
+            <h2 className="ta-spec-heading">TROUBLESHOOTING</h2>
+            <div className="ta-table-scroll">
+              <table className="ta-spec-table ta-slab-table">
+                <thead>
+                  <tr>
+                    <th>Issue</th>
+                    <th>Fault Analysis</th>
+                    <th>Solution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.troubleshooting.map((row) => (
+                    <tr key={row.issue}>
+                      <th>{row.issue}</th>
+                      <td>{row.cause}</td>
+                      <td>{row.solution}</td>
                     </tr>
                   ))}
                 </tbody>

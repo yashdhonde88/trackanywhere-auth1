@@ -4,6 +4,10 @@ import { FOOTER_HTML, HOME_SECTIONS_HTML, NAV_HTML } from "./webpageMarkup";
 import ProductsPage from "./pages/ProductsPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import PricingPage from "./pages/PricingPage";
+import TrackingAppPage from "./pages/TrackingAppPage";
+import ResourcesPage from "./pages/ResourcesPage";
+import FleetManagementPage from "./pages/FleetManagementPage";
+import AboutPage from "./pages/AboutPage";
 
 function HomePage() {
   return <div dangerouslySetInnerHTML={{ __html: HOME_SECTIONS_HTML }} />;
@@ -197,6 +201,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/tracking-app" element={<TrackingAppPage />} />
+        <Route path="/fleet-management" element={<FleetManagementPage />} />
+        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

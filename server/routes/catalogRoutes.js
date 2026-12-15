@@ -339,6 +339,88 @@ const PRODUCTS = [
       { name: "Geofence Alerts (Movement, Ignition)", description: "Receive instant alerts for unauthorized movement, ignition status, and zone entry/exit." },
       { name: "Ready-to-Run 1-Year Bundle", description: "Includes wired GPS tracker, wiring harness, pre-configured 1-year SIM, and 1-year software." }
     ]
+  },
+  {
+    id: "beidou-gps-4g",
+    model: "Beidou/GPS 4G",
+    name: "Beidou/GPS 4G Positioning Device",
+    category: "4G LTE Vehicle Trackers",
+    tagline: "SIMCOM H7690C 4G LTE-FDD/TDD + Core & Object CC1161W Beidou/GPS Terminal (ABS Fireproof)",
+    image: "/products/ta-57.jpg",
+    sections: ["Cars", "Bikes", "Trucks", "Logistics", "School Bus", "Taxi/Rental"],
+    suitableFor: [
+      "Cars & SUVs (12V–24V DC)",
+      "Bikes & Scooters (9–90 V DC)",
+      "Trucks & Commercial Logistics",
+      "School & Staff Buses",
+      "Taxi & Rental Fleets"
+    ],
+    features: [
+      "Beidou + GPS positioning (< 5 meters accuracy)",
+      "4G LTE-FDD/TDD Asia Pacific (SIMCOM H7690C) & GPRS Class 12",
+      "Trajectory Replay, Electronic Fence & Mileage Statistics",
+      "Remote Restart, Overspeed Warning, ACC & Fuel/Power Cut-off (Optional)"
+    ],
+    parameters: [
+      { label: "Device Name", value: "Beidou/GPS Positioning Device" },
+      { label: "Model", value: "Beidou/GPS 4G (SIMCOM H7690C / CC1161W)" },
+      { label: "Size (Body)", value: "72 × 30 × 14 mm" },
+      { label: "Shell Material", value: "ABS fireproof material" },
+      { label: "Unit Weight", value: "0.03 KG (30 g)" },
+      { label: "Frequency Band (Asia Pacific)", value: "LTE-FDD: B1/B3/B5/B8; LTE-TDD: B34/B38/B39/B40/B41" },
+      { label: "GPRS", value: "Class 12, TCP/IP" },
+      { label: "Communication Chip", value: "SIMCOM H7690C" },
+      { label: "Positioning Chip", value: "Core & Object CC1161W" },
+      { label: "Startup Positioning Time", value: "Warm start: ≤ 1 s (open area) | Cold start: ≤ 35 s (open area)" },
+      { label: "Positioning Accuracy", value: "< 5 meters" },
+      { label: "Voltage Input", value: "9–90 V DC (Standard power supply: 12V~24VDC)" },
+      { label: "Standby Current", value: "100 uA" },
+      { label: "Operating Current", value: "75 mA/h" },
+      { label: "Operating Temperature", value: "-20°C to +70°C" },
+      { label: "Storage Temperature", value: "-40°C to +80°C" }
+    ],
+    functions: [
+      { name: "Beidou + GPS Positioning", description: "Dual-constellation tracking with Core & Object CC1161W chip and < 5 meters accuracy." },
+      { name: "Electronic Fence", description: "Configure virtual electronic fence boundaries and trigger instant entry/exit alerts." },
+      { name: "Trajectory Replay", description: "Replay recorded travel trajectories and route paths directly on the map." },
+      { name: "Mileage Statistics", description: "Calculates trip and daily mileage statistics for operational tracking." },
+      { name: "Remote Restart", description: "Reboot the positioning terminal remotely from the platform." },
+      { name: "Overspeed Warning", description: "Alerts when a vehicle exceeds preset speed thresholds." },
+      { name: "Power Failure Alarm (Optional)", description: "Triggers alarm on external power disconnection (battery-equipped models)." },
+      { name: "Remote Fuel/Power Cut-Off (Optional)", description: "Connect yellow wire to external relay and send stop/resume SMS commands." }
+    ],
+    installation: [
+      { label: "SIM Card Requirement", value: "4G GSM SIM card with activated GPRS data, sufficient balance, and PIN code disabled." },
+      { label: "SIM Insertion", value: "Power off device before inserting/removing SIM. Open front cover latches, slide SIM holder up, insert SIM, and lock latch left." },
+      { label: "Red Wire (Required)", value: "Connect to positive (+) terminal of vehicle power supply (12V~24VDC standard; 9–90 V DC range)." },
+      { label: "Black Wire (Required)", value: "Connect to negative (-) terminal / dedicated separate ground wire (do not share other ground wires)." },
+      { label: "Orange Wire (Optional)", value: "Connect to vehicle ACC ignition wire for ignition status detection." },
+      { label: "Yellow Wire (Optional)", value: "Connect to external relay oil/power cut-off control wire." },
+      { label: "App Login", value: "Account = device barcode number; Initial password = 123456 (change after logging in)." }
+    ],
+    indicators: [
+      { color: "Yellow", meaning: "GSM signal", normal: "Blinking", abnormal: "Constant light: GSM not connected" },
+      { color: "Blue", meaning: "Communication signals", normal: "Blinking", abnormal: "Always on / Not on: Not located" },
+      { color: "Red", meaning: "Power signal", normal: "Solid on", abnormal: "Flashing: External power supply not connected" }
+    ],
+    smsCommands: [
+      { action: "Restore factory settings", command: "begin123456" },
+      { action: "Configure platform IP & port (0 primary, 1 secondary)", command: "adminip123456 www.gps2828.com 7018 0" },
+      { action: "Vehicle Status Inquiry", command: "check123456" },
+      { action: "Set APN", command: "apn123456 + space APN + space APN username + space APN password" },
+      { action: "ACC alarm (enabled / off)", command: "ACC + password + space + 1  /  ACC + password + space + 0" },
+      { action: "Fuel and power cut-off", command: "stop + password" },
+      { action: "Restore oil and electricity", command: "resume + password" },
+      { action: "Reporting interval (e.g. 20s)", command: "itv + password + space + 20" },
+      { action: "Real-time mode / Vibration mode", command: "mod + password + space + 0  /  mod + password + space + 1" }
+    ],
+    troubleshooting: [
+      { issue: "Poor signal reception", cause: "In densely populated areas with tall buildings or basements, radio waves cannot propagate effectively.", solution: "Move the vehicle to an open location with better signal." },
+      { issue: "Unable to connect to the network", cause: "Weak cellular signal.", solution: "Move to an area with strong network coverage." },
+      { issue: "Unable to locate", cause: "Satellite signal at the installation location is blocked or attenuated by metal.", solution: "Change to an optimal installation location with clear sky view." },
+      { issue: "Platform offline / Indicator not lit", cause: "Terminal main power supply failure or indicator light in sleep.", solution: "Check the power supply wiring and manually restart the device." },
+      { issue: "Platform location anomaly", cause: "Location not located yet; location data is delayed.", solution: "Move terminal outdoors / change installation location." }
+    ]
   }
 ];
 
