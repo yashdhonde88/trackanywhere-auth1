@@ -8,6 +8,7 @@ import TrackingAppPage from "./pages/TrackingAppPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import FleetManagementPage from "./pages/FleetManagementPage";
 import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
 
 function HomePage() {
   return <div dangerouslySetInnerHTML={{ __html: HOME_SECTIONS_HTML }} />;
@@ -205,6 +206,7 @@ export default function App() {
         <Route path="/fleet-management" element={<FleetManagementPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

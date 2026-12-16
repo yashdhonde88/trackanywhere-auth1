@@ -145,9 +145,10 @@ export default function ResourcesPage() {
           </Link>
           <h1 className="ta-page-title">TrackAnywhere Resources &amp; Documentation</h1>
           <p className="ta-page-subtitle">
-            Complete hardware installation manuals, INURUM GT06 SMS commands, PICTOR L57 binary
-            communication protocol reference, Personal EV02 brochure, 51+ GPS bulk quotation
-            (Rev. 4), and Khamele all-products catalog ({RESOURCE_DOCS.length} PDF documents).
+            Complete hardware installation manuals, Signimus Technologies GT06 SMS commands &amp;
+            L57 binary communication protocol reference, Personal EV02 brochure, 51+ GPS bulk
+            quotation (Rev. 4), and Khamele all-products catalog ({RESOURCE_DOCS.length} PDF
+            documents).
           </p>
         </div>
 
@@ -164,7 +165,7 @@ export default function ResourcesPage() {
                 className={`ta-detail-tab-btn${isSelected ? " active" : ""}`}
                 style={{ textAlign: "left" }}
               >
-                <div>{doc.title.split(" — ")[0]}</div>
+                <div>{doc.tabTitle || doc.title.split(" — ")[0]}</div>
                 <div style={{ fontSize: "0.72rem", fontWeight: 500, opacity: 0.85, marginTop: 2 }}>
                   {doc.badge}
                 </div>

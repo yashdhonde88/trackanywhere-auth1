@@ -124,13 +124,14 @@ export const RESOURCE_DOCS = [
     ]
   },
   {
-    id: "inurum-l57-manual",
+    id: "signimus-l57-manual",
+    tabTitle: "Signimus Technologies — 4G LTE Manual",
     badge: "Manual • 6 Pages",
     category: "Installation Manuals",
-    title: "INURUM TECHNOLOGIES — 4G LTE GPS Tracker User Manual",
+    title: "Signimus Technologies — 4G LTE GPS Tracker User Manual",
     subtitle: "Vehicle, motorcycle & scooter installation, Quectel EC800G-CN specs, wiring diagram & complete GT06 command list",
-    sourceFileName: "L57_GPS_Tracker_User_Manual_INURUM.pdf",
-    pdfUrl: "/resources/INURUM-4G-LTE-GPS-Tracker-User-Manual.pdf",
+    sourceFileName: "L57_GPS_Tracker_User_Manual_Signimus_Technologies.pdf",
+    pdfUrl: "/resources/Signimus-Technologies-4G-LTE-GPS-Tracker-User-Manual.pdf",
     notice:
       "Reminder: Make sure to insert the SIM card FIRST, then power on the device; otherwise SIM recognition may fail. All alarms are sent to the configured admin number only.",
     highlights: [
@@ -233,13 +234,14 @@ export const RESOURCE_DOCS = [
     ]
   },
   {
-    id: "pictor-l57-protocol",
+    id: "signimus-l57-protocol",
+    tabTitle: "Signimus Technologies — L57 Protocol",
     badge: "Protocol • 38 Pages",
     category: "Developer & Protocol Docs",
-    title: "PICTOR® — GPS Tracker Communication Protocol (L57)",
+    title: "Signimus Technologies — GPS Tracker Communication Protocol (L57)",
     subtitle: "Binary TCP application-layer packet framing, protocol numbers, input voltage, AC & ACC alarm bits, commands & CRC-ITU",
     sourceFileName: "L57_Protocol_with_input_vol,ac,_acc_alarm_(1)_(2).pdf",
-    pdfUrl: "/resources/PICTOR-GPS-Tracker-Communication-Protocol-L57.pdf",
+    pdfUrl: "/resources/Signimus-Technologies-GPS-Tracker-Communication-Protocol-L57.pdf",
     notice:
       "Defines the application-layer interaction between GPS tracking terminals and location-based servers. Frame structure is (10+N) bytes with Fixed Start Bit 0x78 0x78, Stop Bit 0x0D 0x0A, and CRC-ITU verification.",
     highlights: [
