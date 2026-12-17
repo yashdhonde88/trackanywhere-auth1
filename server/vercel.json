@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund && npm --prefix .. install --no-audit --no-fund",
+  "buildCommand": "node ../scripts/build-client.mjs && node ../scripts/prepare-vercel.mjs --sync-server-dist",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "templates/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.js?__vercel_path=/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/index.js?__vercel_path=/:path*"
+    }
+  ]
+}

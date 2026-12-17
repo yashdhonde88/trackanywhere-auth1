@@ -116,11 +116,13 @@ app.get("/sitemap.xml", (_req, res) => {
 });
 
 const serverTemplatePath = path.resolve(__dirname, "templates", "index.html");
+const serverDist = path.resolve(__dirname, "dist");
 const clientDist = path.resolve(__dirname, "..", "client", "dist");
-const clientIndexPath = path.join(clientDist, "index.html");
+const staticDir = fs.existsSync(clientDist) ? clientDist : serverDist;
+const clientIndexPath = path.join(staticDir, "index.html");
 
-if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist, { index: false }));
+if (fs.existsSync(staticDir)) {
+  app.use(express.static(staticDir, { index: false }));
 }
 
 function loadBaseHtml() {

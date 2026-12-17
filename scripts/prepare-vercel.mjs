@@ -7,8 +7,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-const distIndexPath = path.join(rootDir, "client", "dist", "index.html");
-const distSitemapPath = path.join(rootDir, "client", "dist", "sitemap.xml");
+const clientDistDir = path.join(rootDir, "client", "dist");
+const serverDistDir = path.join(rootDir, "server", "dist");
+const distIndexPath = path.join(clientDistDir, "index.html");
+const distSitemapPath = path.join(clientDistDir, "sitemap.xml");
 const templateDir = path.join(rootDir, "server", "templates");
 const templateIndexPath = path.join(templateDir, "index.html");
 
@@ -29,4 +31,17 @@ fs.writeFileSync(distIndexPath, homeSeoHtml, "utf8");
 // Keep dist/sitemap.xml synchronized with seoCatalog.js
 fs.writeFileSync(distSitemapPath, buildSitemapXml(), "utf8");
 
-console.log("Prepared Vercel templates & homepage SEO HTML.");
+// When deployed with Vercel Root Directory set to `server`, mirror built frontend into `server/dist`
+const shouldSyncServerDist =
+  process.argv.includes("--sync-server-dist") || path.resolve(process.cwd()) === path.resolve(rootDir, "server");
+
+if (shouldSyncServerDist) {
+  fs.rmSync(serverDistDir, { recursive: true, force: true });
+  fs.cpSync(clientDistDir, serverDistDir, { recursive: true, force: true });
+}
+
+console.log(
+  shouldSyncServerDist
+    ? "Prepared Vercel templates, homepage SEO HTML & server/dist output."
+    : "Prepared Vercel templates & homepage SEO HTML."
+);
