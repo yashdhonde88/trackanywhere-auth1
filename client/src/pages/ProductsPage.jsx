@@ -12,6 +12,8 @@ export default function ProductsPage() {
   const [activeSection, setActiveSection] = useState(validUse);
   const [activeType, setActiveType] = useState("All");
   const [query, setQuery] = useState("");
+  const [vehicleMenuOpen, setVehicleMenuOpen] = useState(false);
+  const [typeMenuOpen, setTypeMenuOpen] = useState(false);
 
   useEffect(() => {
     const paramUse = searchParams.get("use") || "All";
@@ -65,6 +67,13 @@ export default function ProductsPage() {
     return products.filter((p) => p.sections.includes(sectionId)).length;
   }
 
+  const orderedSections = [
+    currentSectionInfo,
+    ...VEHICLE_SECTIONS.filter((sec) => sec.id !== currentSectionInfo.id)
+  ];
+  const remainingSections = orderedSections.slice(1);
+  const remainingTypes = PRODUCT_TYPES.filter((type) => type !== activeType);
+
   return (
     <section className="ta-products-wrap">
       <div className="ta-products-container">
@@ -78,37 +87,112 @@ export default function ProductsPage() {
 
         <div className="ta-catalog-grid">
           <aside className="ta-card ta-sidebar" aria-label="Product Categories">
-            <h2 className="ta-sidebar-heading">Products by Vehicle Use</h2>
+            <button
+              type="button"
+              onClick={() => setVehicleMenuOpen((prev) => !prev)}
+              aria-expanded={vehicleMenuOpen}
+              aria-controls="ta-vehicle-use-dropdown"
+              className="ta-accordion-header"
+            >
+              <h2 className="ta-sidebar-heading">Products by Vehicle Use</h2>
+              <span className={`ta-arrow-btn ${vehicleMenuOpen ? "open" : ""}`} aria-hidden="true">
+                <svg className="ta-arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
             <div className="ta-sidebar-list">
-              {VEHICLE_SECTIONS.map((sec) => (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => handleSelectSection(sec.id)}
-                  className={`ta-filter-btn ${activeSection === sec.id ? "active" : ""}`}
-                >
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                    <span>{sec.icon}</span>
-                    <span>{sec.label}</span>
-                  </span>
-                  <span className="ta-count-badge">{countForSection(sec.id)}</span>
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  handleSelectSection(currentSectionInfo.id);
+                  setVehicleMenuOpen((prev) => !prev);
+                }}
+                className="ta-filter-btn active"
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <span>{currentSectionInfo.icon}</span>
+                  <span>{currentSectionInfo.label}</span>
+                </span>
+                <span className="ta-count-badge">{countForSection(currentSectionInfo.id)}</span>
+              </button>
+            </div>
+
+            <div
+              id="ta-vehicle-use-dropdown"
+              className={`ta-accordion-collapse ${vehicleMenuOpen ? "open" : ""}`}
+            >
+              <div className="ta-accordion-inner">
+                <div className="ta-sidebar-list">
+                  {remainingSections.map((sec) => (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => {
+                        handleSelectSection(sec.id);
+                        setVehicleMenuOpen(false);
+                      }}
+                      className="ta-filter-btn"
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                        <span>{sec.icon}</span>
+                        <span>{sec.label}</span>
+                      </span>
+                      <span className="ta-count-badge">{countForSection(sec.id)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="ta-sidebar-divider">
-              <h2 className="ta-sidebar-heading">Hardware Type</h2>
+              <button
+                type="button"
+                onClick={() => setTypeMenuOpen((prev) => !prev)}
+                aria-expanded={typeMenuOpen}
+                aria-controls="ta-hardware-type-dropdown"
+                className="ta-accordion-header"
+              >
+                <h2 className="ta-sidebar-heading">Hardware Type</h2>
+                <span className={`ta-arrow-btn ${typeMenuOpen ? "open" : ""}`} aria-hidden="true">
+                  <svg className="ta-arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+
               <div className="ta-sidebar-list">
-                {PRODUCT_TYPES.map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    onClick={() => setActiveType(type)}
-                    className={`ta-type-btn ${activeType === type ? "active" : ""}`}
-                  >
-                    {type}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setTypeMenuOpen((prev) => !prev)}
+                  className="ta-type-btn active"
+                >
+                  {activeType}
+                </button>
+              </div>
+
+              <div
+                id="ta-hardware-type-dropdown"
+                className={`ta-accordion-collapse ${typeMenuOpen ? "open" : ""}`}
+              >
+                <div className="ta-accordion-inner">
+                  <div className="ta-sidebar-list">
+                    {remainingTypes.map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => {
+                          setActiveType(type);
+                          setTypeMenuOpen(false);
+                        }}
+                        className="ta-type-btn"
+                      >
+                        {type}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </aside>

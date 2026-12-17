@@ -198,7 +198,7 @@ export default function FleetManagementPage() {
         </Link>
 
         {/* Hero Section */}
-        <div className="ta-card" style={{ padding: 28, marginBottom: 28 }}>
+        <div className="ta-card ta-hero-card">
           <div className="ta-ht-badge">
             <span className="ta-ht-dot" aria-hidden="true" />
             <span>HA TRACKING • GPS &amp; TELEMATICS DESKTOP PLATFORM (hatracking.com)</span>
@@ -234,7 +234,7 @@ export default function FleetManagementPage() {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <div className="ta-cta-row">
             <a
               href="https://hatracking.com/"
               target="_blank"

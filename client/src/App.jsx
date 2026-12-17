@@ -9,6 +9,8 @@ import ResourcesPage from "./pages/ResourcesPage";
 import FleetManagementPage from "./pages/FleetManagementPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+import SeoLandingPage from "./pages/SeoLandingPage";
+import SeoHead from "./components/SeoHead";
 
 function HomePage() {
   return <div dangerouslySetInnerHTML={{ __html: HOME_SECTIONS_HTML }} />;
@@ -197,6 +199,7 @@ export default function App() {
 
   return (
     <>
+      <SeoHead />
       <div id="canvas-container" className="canvas-bg" />
       <div dangerouslySetInnerHTML={{ __html: NAV_HTML }} />
       <Routes>
@@ -206,7 +209,15 @@ export default function App() {
         <Route path="/fleet-management" element={<FleetManagementPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/about-us" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact-us" element={<ContactPage />} />
+        <Route path="/car-gps-tracker" element={<SeoLandingPage pageKey="/car-gps-tracker" />} />
+        <Route path="/bike-gps-tracker" element={<SeoLandingPage pageKey="/bike-gps-tracker" />} />
+        <Route path="/fleet-tracking" element={<SeoLandingPage pageKey="/fleet-tracking" />} />
+        <Route path="/gps-tracker-price" element={<SeoLandingPage pageKey="/gps-tracker-price" />} />
+        <Route path="/vehicle-tracking" element={<SeoLandingPage pageKey="/vehicle-tracking" />} />
+        <Route path="/gps-dashcam" element={<SeoLandingPage pageKey="/gps-dashcam" />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

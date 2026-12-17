@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import SeoExtrasSection from "../components/SeoExtrasSection";
+import { ABOUT_US_FAQS } from "../data/seoCatalog";
 
 const COMPANY_PROFILE_ROWS = [
   ["Legal Entity Name", "Signimus Technologies Private Limited"],
@@ -52,7 +54,7 @@ export default function AboutPage() {
         </Link>
 
         {/* Hero Company Overview */}
-        <div className="ta-card" style={{ padding: 28, marginBottom: 28 }}>
+        <div className="ta-card ta-hero-card">
           <div className="ta-ht-badge">
             <span className="ta-ht-dot" aria-hidden="true" />
             <span>SIGNIMUS TECHNOLOGIES PRIVATE LIMITED • INDORE, INDIA</span>
@@ -93,7 +95,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <div className="ta-cta-row">
             <a
               href="https://signimus.com"
               target="_blank"
@@ -206,6 +208,8 @@ export default function AboutPage() {
             </Link>
           </div>
         </div>
+
+        <SeoExtrasSection currentPath="/about-us" faqs={ABOUT_US_FAQS} />
       </div>
     </main>
   );

@@ -1,11 +1,16 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, "..", "data");
+
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const DATA_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), "trackanywhere-data")
+  : path.resolve(__dirname, "..", "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 
 const DEFAULT_STORE = {
@@ -14,32 +19,50 @@ const DEFAULT_STORE = {
   demos: []
 };
 
+let memoryStore = null;
+
+function normalizeStore(parsed) {
+  return {
+    users: Array.isArray(parsed?.users) ? parsed.users : [],
+    vehicles: Array.isArray(parsed?.vehicles) ? parsed.vehicles : [],
+    demos: Array.isArray(parsed?.demos) ? parsed.demos : []
+  };
+}
+
 export function readStore() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(STORE_PATH)) {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(DEFAULT_STORE, null, 2), "utf8");
-    return structuredClone(DEFAULT_STORE);
-  }
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(STORE_PATH)) {
+      const seed = memoryStore ? normalizeStore(memoryStore) : structuredClone(DEFAULT_STORE);
+      fs.writeFileSync(STORE_PATH, JSON.stringify(seed, null, 2), "utf8");
+      memoryStore = seed;
+      return normalizeStore(seed);
+    }
     const raw = fs.readFileSync(STORE_PATH, "utf8");
-    const parsed = JSON.parse(raw);
-    return {
-      users: Array.isArray(parsed.users) ? parsed.users : [],
-      vehicles: Array.isArray(parsed.vehicles) ? parsed.vehicles : [],
-      demos: Array.isArray(parsed.demos) ? parsed.demos : []
-    };
+    const normalized = normalizeStore(JSON.parse(raw));
+    memoryStore = normalized;
+    return normalized;
   } catch {
-    return structuredClone(DEFAULT_STORE);
+    if (!memoryStore) {
+      memoryStore = structuredClone(DEFAULT_STORE);
+    }
+    return normalizeStore(memoryStore);
   }
 }
 
 export function writeStore(data) {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  const normalized = normalizeStore(data);
+  memoryStore = normalized;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_PATH, JSON.stringify(normalized, null, 2), "utf8");
+  } catch {
+    // Keep in-memory state if serverless runtime restricts disk writes
   }
-  fs.writeFileSync(STORE_PATH, JSON.stringify(data, null, 2), "utf8");
 }
 
 export function newId() {

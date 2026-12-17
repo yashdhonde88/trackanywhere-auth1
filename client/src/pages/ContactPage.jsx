@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
+import SeoExtrasSection from "../components/SeoExtrasSection";
+import { CONTACT_US_FAQS } from "../data/seoCatalog";
 
 const CONTACT_CHANNELS = [
   ["Call / WhatsApp (24/7)", "+91 - 8225998112"],
@@ -100,7 +102,7 @@ export default function ContactPage() {
         </Link>
 
         {/* Hero Banner */}
-        <div className="ta-card" style={{ padding: 28, marginBottom: 28 }}>
+        <div className="ta-card ta-hero-card">
           <div className="ta-ht-badge">
             <span className="ta-ht-dot" aria-hidden="true" />
             <span>24/7 CUSTOMER SUPPORT • SIGNIMUS TECHNOLOGIES PRIVATE LIMITED</span>
@@ -112,7 +114,7 @@ export default function ContactPage() {
             GT06 protocol setup, or custom white-label fleet solutions.
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <div className="ta-cta-row">
             <a href="tel:+918225998112" className="ta-btn-primary">
               Call +91 - 8225998112
             </a>
@@ -338,6 +340,8 @@ export default function ContactPage() {
             </form>
           </div>
         </div>
+
+        <SeoExtrasSection currentPath="/contact-us" faqs={CONTACT_US_FAQS} />
       </div>
     </main>
   );

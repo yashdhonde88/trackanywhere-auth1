@@ -150,7 +150,7 @@ export default function TrackingAppPage() {
               ))}
             </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
+            <div className="ta-cta-row" style={{ marginBottom: 20 }}>
               <a
                 href="https://hatracking.com/"
                 target="_blank"
@@ -327,13 +327,15 @@ export default function TrackingAppPage() {
           Hatracking Interface Reference
         </h2>
         <div className="ta-ht-ref-grid">
-          <div className="ta-card" style={{ padding: 18 }}>
-            <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
-              1. Live Map &amp; Status Overview
-            </h3>
-            <p className="ta-banner-desc" style={{ marginBottom: 14 }}>
-              Displays live USERS, VEHICLES, RUNNING, STOPPED, and OVERSPEED counters, vehicle markers across India, map layer controls, geofence/alert shortcuts, and the 5-tab bottom bar (Map, Vehicles, Reports, Dashboard, Account).
-            </p>
+          <div className="ta-card ta-ht-ref-card">
+            <div className="ta-ht-ref-copy">
+              <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
+                1. Live Map &amp; Status Overview
+              </h3>
+              <p className="ta-banner-desc" style={{ marginBottom: 0 }}>
+                Displays live USERS, VEHICLES, RUNNING, STOPPED, and OVERSPEED counters, vehicle markers across India, map layer controls, geofence/alert shortcuts, and the 5-tab bottom bar (Map, Vehicles, Reports, Dashboard, Account).
+              </p>
+            </div>
             <img
               src="/tracking-app/hatracking-map.jpg"
               alt="Hatracking Map View Reference"
@@ -341,13 +343,15 @@ export default function TrackingAppPage() {
             />
           </div>
 
-          <div className="ta-card" style={{ padding: 18 }}>
-            <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
-              2. Device Search &amp; Vehicle Telemetry Drawer
-            </h3>
-            <p className="ta-banner-desc" style={{ marginBottom: 14 }}>
-              Includes Search Devices, status dropdown, sorting, Map toggle, IND license plate tags (TRACTOR-1, CAR 1), moving speed, odometer distance, update time, ignition icon, battery, and signal indicators.
-            </p>
+          <div className="ta-card ta-ht-ref-card">
+            <div className="ta-ht-ref-copy">
+              <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
+                2. Device Search &amp; Vehicle Telemetry Drawer
+              </h3>
+              <p className="ta-banner-desc" style={{ marginBottom: 0 }}>
+                Includes Search Devices, status dropdown, sorting, Map toggle, IND license plate tags (TRACTOR-1, CAR 1), moving speed, odometer distance, update time, ignition icon, battery, and signal indicators.
+              </p>
+            </div>
             <img
               src="/tracking-app/hatracking-vehicles.png"
               alt="Hatracking Vehicles Drawer Reference"
@@ -355,13 +359,15 @@ export default function TrackingAppPage() {
             />
           </div>
 
-          <div className="ta-card" style={{ padding: 18 }}>
-            <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
-              3. HA Tracking Login &amp; Access Portal
-            </h3>
-            <p className="ta-banner-desc" style={{ marginBottom: 14 }}>
-              Features Real-time Tracking, Secure &amp; Reliable, Instant Alerts, and Powerful Analytics highlights alongside QR quick access, English language selector, Email &amp; Password sign-in, Privacy Policy, and info@hatracking.com support.
-            </p>
+          <div className="ta-card ta-ht-ref-card">
+            <div className="ta-ht-ref-copy">
+              <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
+                3. HA Tracking Login &amp; Access Portal
+              </h3>
+              <p className="ta-banner-desc" style={{ marginBottom: 0 }}>
+                Features Real-time Tracking, Secure &amp; Reliable, Instant Alerts, and Powerful Analytics highlights alongside QR quick access, English language selector, Email &amp; Password sign-in, Privacy Policy, and info@hatracking.com support.
+              </p>
+            </div>
             <img
               src="/tracking-app/hatracking-login.jpg"
               alt="HA Tracking App Login Reference"
@@ -369,13 +375,15 @@ export default function TrackingAppPage() {
             />
           </div>
 
-          <div className="ta-card" style={{ padding: 18 }}>
-            <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
-              4. Dashboard &amp; Fleet Settings Drawer
-            </h3>
-            <p className="ta-banner-desc" style={{ marginBottom: 14 }}>
-              Full management drawer with quick links for Add Users, Devices, Preferences, Notifications, Account, Geofences, Groups, Calendars, Maintenance, Drivers, Saved Commands, Announcement, and Contact &amp; Support.
-            </p>
+          <div className="ta-card ta-ht-ref-card">
+            <div className="ta-ht-ref-copy">
+              <h3 className="ta-product-title" style={{ fontSize: "1.05rem" }}>
+                4. Dashboard &amp; Fleet Settings Drawer
+              </h3>
+              <p className="ta-banner-desc" style={{ marginBottom: 0 }}>
+                Full management drawer with quick links for Add Users, Devices, Preferences, Notifications, Account, Geofences, Groups, Calendars, Maintenance, Drivers, Saved Commands, Announcement, and Contact &amp; Support.
+              </p>
+            </div>
             <img
               src="/tracking-app/hatracking-dashboard.png"
               alt="Hatracking Dashboard Menu Reference"

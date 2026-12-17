@@ -58,8 +58,12 @@ export default function ProductDetailPage() {
 
         {/* Top Overview Grid */}
         <div className="ta-detail-grid">
-          <div className="ta-card" style={{ padding: 16, background: "#ffffff" }}>
-            <img src={product.image} alt={product.name} style={{ width: "100%", borderRadius: 12, objectFit: "contain" }} />
+          <div className="ta-detail-media-card">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="ta-detail-media-img"
+            />
           </div>
 
           <div className="ta-card" style={{ padding: 24 }}>
@@ -99,7 +103,7 @@ export default function ProductDetailPage() {
               ))}
             </ul>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            <div className="ta-cta-row">
               <a
                 href={`https://wa.me/918225998112?text=${encodeURIComponent(
                   `Hi! I want to enquire about ${product.name} (${product.model}).`
