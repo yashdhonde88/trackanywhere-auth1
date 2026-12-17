@@ -1,10 +1,7 @@
 node_modules
 client/node_modules
-client/dist
 server/node_modules
 server/.env
 server/data
-server/templates
 Track Anywhere - GPS Tracker & Fleet Management Software.html
-.git
 .DS_Store

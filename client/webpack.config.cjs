@@ -3,6 +3,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 module.exports = {
+  context: __dirname,
   entry: path.resolve(__dirname, "src", "main.jsx"),
   output: {
     path: path.resolve(__dirname, "dist"),

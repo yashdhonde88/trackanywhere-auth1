@@ -9,6 +9,8 @@ export default function handler(req, res) {
       const normalizedPath = rewrittenPath.startsWith("/") ? rewrittenPath : `/${rewrittenPath}`;
       const query = parsed.searchParams.toString();
       req.url = normalizedPath + (query ? `?${query}` : "");
+    } else if (req.headers["x-vercel-original-url"]) {
+      req.url = String(req.headers["x-vercel-original-url"]);
     }
   } catch {
     // Preserve incoming req.url if parsing fails
